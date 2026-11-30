@@ -30,7 +30,7 @@ import { TodoList, VisitList, WinList } from "@/components/ui";
 import { InitiativeCard } from "@/components/InitiativeCard";
 import { MonthPanel } from "@/components/MonthPanel";
 import { FileUploader } from "@/components/FileUploader";
-import { workedWith } from "@/lib/reach";
+import { workedWith, inReach } from "@/lib/reach";
 import { ReportsCard } from "@/components/ReportsCard";
 import { Model } from "@/components/Model";
 import { splitTime } from "@/components/WeekCalendar";
@@ -175,7 +175,7 @@ export default async function StorePage({ params, searchParams }: { params: Prom
   const isMgr = (role: string) => /manager|^gm$|general manager/i.test(role);
   const reachGroups = (store.locations.length ? [null, ...store.locations] : [null]).map((l) => ({
     label: l || (store.locations.length ? "Main" : store.short_name), color: storeAccent(store),
-    people: peopleHere.filter((p) => !isMgr(p.role) && (l ? p.location === l : !p.location || !store.locations.includes(p.location))).map((p) => ({ name: p.name, on: touched.has(p.id), href: `/p/${p.id}` })),
+    people: peopleHere.filter((p) => inReach(p.role) && (l ? p.location === l : !p.location || !store.locations.includes(p.location))).map((p) => ({ name: p.name, on: touched.has(p.id), href: `/p/${p.id}` })),
   })).filter((g) => g.people.length);
   const apptRow = thisMonthRows.reduce((acc, m) => ({ due: acc.due + (m.appts_due || 0), shown: acc.shown + (m.appts_shown || 0), sold: acc.sold + (m.appts_sold || 0) }), { due: 0, shown: 0, sold: 0 });
   const upsRow = thisMonthRows.reduce((acc, m) => ({ lot: acc.lot + (m.lot_ups || 0), phone: acc.phone + (m.phone_ups || 0), web: acc.web + (m.web_ups || 0) }), { lot: 0, phone: 0, web: 0 });

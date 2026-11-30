@@ -9,3 +9,6 @@ export function workedWith(monthStart: string, visits: Visit[], roster: Initiati
   for (const w of wins) if (w.person_id && w.date >= monthStart) s.add(w.person_id);
   return s;
 }
+
+/** Who the "worked with" counts are out of: the sales floor and BDC agents. Managers, service advisors and "Other" roles are left out. */
+export const inReach = (role: string) => !/manager|^gm$|general manager|^other$|service advisor/i.test((role || "").trim());
