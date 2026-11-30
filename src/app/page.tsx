@@ -137,7 +137,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
           <div className="eyebrow">All stores</div>
           <h1>{monthName(phase.month)}</h1>
         </div>
-        <ReachBars compact rows={reachGroups.map((g) => ({ label: g.label, reached: g.people.filter((p) => p.on).length, total: g.people.length, color: g.color, href: g.href }))} />
+        <ReachBars compact rows={reachGroups.map((g) => ({ label: g.label, reached: g.people.filter((p) => p.on).length, total: g.people.length, color: g.color, href: g.href, missing: editor ? g.people.filter((p) => !p.on).map((p) => p.name) : undefined }))} />
         {editor && <Link href="/visit/new" className="btn gold">Log a visit</Link>}
       </div>
 

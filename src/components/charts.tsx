@@ -176,7 +176,7 @@ export function DotGrid({ groups }: { groups: { label: string; color?: string; p
 
 
 /** One bar per store: how many of its people have been in a session this month. */
-export function ReachBars({ rows, compact }: { rows: { label: string; reached: number; total: number; color?: string; href?: string }[]; compact?: boolean }) {
+export function ReachBars({ rows, compact }: { rows: { label: string; reached: number; total: number; color?: string; href?: string; missing?: string[] }[]; compact?: boolean }) {
   if (!rows.length) return null;
   return (
     <div className={`reach${compact ? " compact" : ""}`}>
@@ -188,7 +188,7 @@ export function ReachBars({ rows, compact }: { rows: { label: string; reached: n
             <div className="reach-track"><div className="reach-fill" style={{ width: `${pct}%`, background: r.color || "var(--brand)" }} /></div>
           </>
         );
-        return r.href ? <a key={r.label} href={r.href} className="reach-row" title={`${r.label}: ${r.reached} of ${r.total} people reached this month`}>{inner}</a> : <div key={r.label} className="reach-row">{inner}</div>;
+        return r.href ? <a key={r.label} href={r.href} className="reach-row" title={`${r.label}: ${r.reached} of ${r.total} people reached this month${r.missing?.length ? `\nNot yet: ${r.missing.join(", ")}` : ""}`}>{inner}</a> : <div key={r.label} className="reach-row">{inner}</div>;
       })}
     </div>
   );
