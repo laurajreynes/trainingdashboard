@@ -30,6 +30,7 @@ import { TodoList, VisitList, WinList } from "@/components/ui";
 import { InitiativeCard } from "@/components/InitiativeCard";
 import { MonthPanel } from "@/components/MonthPanel";
 import { FileUploader } from "@/components/FileUploader";
+import { workedWith } from "@/lib/reach";
 import { ReportsCard } from "@/components/ReportsCard";
 import { Model } from "@/components/Model";
 import { splitTime } from "@/components/WeekCalendar";
@@ -170,8 +171,7 @@ export default async function StorePage({ params, searchParams }: { params: Prom
   const soldStack = stackFor(metricRows);
   const locStack = (l: string) => stackFor(metricRows.filter((x) => x.location === l));
   const soldByMonth = monthsBack(6).map((m) => ({ label: monthName(m).slice(0, 3), value: metricRows.filter((x) => x.period === m).reduce((a, x) => a + x.sold, 0), hint: monthName(m) }));
-  const touched = new Set(loggedHere.filter((v) => v.date >= mi.monthStart).flatMap((v) => v.people_ids));
-  for (const r of roster) if (r.trained_on && r.trained_on >= mi.monthStart && (r.status === "trained" || r.status === "solid")) touched.add(r.person_id);   // trained this month counts as worked with
+  const touched = workedWith(mi.monthStart, loggedHere, roster, wins);
   const isMgr = (role: string) => /manager|^gm$|general manager/i.test(role);
   const reachGroups = (store.locations.length ? [null, ...store.locations] : [null]).map((l) => ({
     label: l || (store.locations.length ? "Main" : store.short_name), color: storeAccent(store),
