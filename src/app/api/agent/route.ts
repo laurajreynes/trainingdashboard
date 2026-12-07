@@ -14,6 +14,9 @@ import { db } from "@/lib/supabase";
  *   people      { q? }                             people whose name contains q
  *   deletePerson{ id }
  *   addTodo     { text, store?, due? }
+ *   reports     { kind? }                          report links (kind report or archive, default both)
+ *   addReport   { title, url, store? }             a report link; no store = Group
+ *   archiveReport { id }                           move a report link into the archive
  */
 type Body = Record<string, string | undefined>;
 const NOTE_OK = (k: string) =>
@@ -96,6 +99,26 @@ export async function POST(req: Request) {
     case "addTodo": {
       if (!b.text) return fail("text required");
       const r = await db().from("todos").insert({ text: b.text, store_id: await storeId(b.store), due: b.due || null });
+      if (r.error) return fail(r.error.message, 500);
+      return done();
+    }
+    case "reports": {
+      const kinds = b.kind ? [b.kind] : ["report", "archive"];
+      const r = await db().from("bookmarks").select("id,title,url,kind,store_id,created_at").in("kind", kinds).order("created_at");
+      if (r.error) return fail(r.error.message, 500);
+      return NextResponse.json({ ok: true, data: r.data });
+    }
+    case "addReport": {
+      if (!b.title || !b.url) return fail("title and url required");
+      const sid = b.store ? await storeId(b.store) : null;
+      if (b.store && !sid) return fail("unknown store");
+      const r = await db().from("bookmarks").insert({ title: b.title, url: b.url, kind: "report", store_id: sid }).select("id").single();
+      if (r.error) return fail(r.error.message, 500);
+      return done(r.data);
+    }
+    case "archiveReport": {
+      if (!b.id) return fail("id required");
+      const r = await db().from("bookmarks").update({ kind: "archive" }).eq("id", b.id).in("kind", ["report", "archive"]);
       if (r.error) return fail(r.error.message, 500);
       return done();
     }
