@@ -75,6 +75,22 @@ section { padding: 128px; background: #FFFFFF; color: #1F3A2E; display: flex; fl
 .dock { position: absolute; font-size: 40px; font-weight: 700; line-height: 1.3; padding: 6px 22px; border-radius: 4px; margin: 0; color: #1F3A2E; transform: rotate(-1deg); }
 .dock-appt { background: #F7E27A; }
 .boat { position: absolute; }
+.act-grid { display: flex; flex-direction: column; margin-top: 24px; }
+.act-row { display: flex; align-items: flex-end; gap: 40px; padding: 8px 0; border-bottom: 1px solid #E3ECE2; }
+.act-headrow { border-bottom: 2px solid #CFDCD3; padding: 0 0 6px 0; }
+.act-name { width: 260px; font-size: 32px; font-weight: 700; margin: 0 0 4px 0; color: #1F3A2E; }
+.act-weeks { display: flex; width: 750px; }
+.act-col { width: 150px; height: 96px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.act-hcol { height: auto; }
+.act-val { font-size: 24px; font-weight: 600; color: #1F3A2E; margin: 0 0 4px 0; }
+.act-bar { width: 64px; background: #B3DAE9; }
+.act-zero { background: #CFDCD3; }
+.act-last { width: 300px; font-size: 44px; font-weight: 700; margin: 0; color: #1F3A2E; }
+.act-h { font-size: 24px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #3E7C59; margin: 0; }
+.act-foot { font-size: 24px; color: #4A6355; margin: 16px 0 0 0; width: 1500px; }
+.teamstat { position: absolute; right: 128px; top: 128px; width: 640px; }
+.teambig { font-size: 64px; font-weight: 700; line-height: 1.1; color: #1F3A2E; margin: 0; text-align: right; }
+.teamsmall { font-size: 24px; font-weight: 600; color: #3E7C59; margin: 4px 0 0 0; text-align: right; }
 
 </style>
 </head>
@@ -142,6 +158,20 @@ section { padding: 128px; background: #FFFFFF; color: #1F3A2E; display: flex; fl
 <svg class="boat" viewBox="0 0 130 80" width="150" height="92" aria-label="Rowboat" style="left:820px; top:360px; transform:rotate(-75deg)"><path d="M2 58 H14 M6 64 H18" stroke="#8FB9C7" stroke-width="3" stroke-linecap="round"/><path d="M16 50 Q70 46 114 48 Q126 49 123 54 L110 68 Q70 72 32 68 Z" fill="#9C6B43"/><path d="M20 52 Q70 50 118 52" stroke="#7A5233" stroke-width="2" fill="none"/><path d="M44 26 L98 76" stroke="#6B4A2E" stroke-width="4" stroke-linecap="round"/><ellipse cx="99" cy="76" rx="10" ry="4" fill="#6B4A2E" transform="rotate(42 99 76)"/><path d="M62 30 L60 48" stroke="#3E7C59" stroke-width="10" stroke-linecap="round"/><path d="M62 35 L76 44" stroke="#3E7C59" stroke-width="5" stroke-linecap="round"/><circle cx="63" cy="20" r="8" fill="#E8B98F"/></svg>
 <svg class="boat" viewBox="0 0 130 80" width="150" height="92" aria-label="Rowboat" style="left:940px; top:690px; transform:rotate(160deg)"><path d="M2 58 H14 M6 64 H18" stroke="#8FB9C7" stroke-width="3" stroke-linecap="round"/><path d="M16 50 Q70 46 114 48 Q126 49 123 54 L110 68 Q70 72 32 68 Z" fill="#9C6B43"/><path d="M20 52 Q70 50 118 52" stroke="#7A5233" stroke-width="2" fill="none"/><path d="M44 26 L98 76" stroke="#6B4A2E" stroke-width="4" stroke-linecap="round"/><ellipse cx="99" cy="76" rx="10" ry="4" fill="#6B4A2E" transform="rotate(42 99 76)"/><path d="M62 30 L60 48" stroke="#3E7C59" stroke-width="10" stroke-linecap="round"/><path d="M62 35 L76 44" stroke="#3E7C59" stroke-width="5" stroke-linecap="round"/><circle cx="63" cy="20" r="8" fill="#E8B98F"/></svg>
 <svg class="boat" viewBox="0 0 130 80" width="150" height="92" aria-label="Rowboat" style="left:1030px; top:430px"><path d="M2 58 H14 M6 64 H18" stroke="#8FB9C7" stroke-width="3" stroke-linecap="round"/><path d="M16 50 Q70 46 114 48 Q126 49 123 54 L110 68 Q70 72 32 68 Z" fill="#9C6B43"/><path d="M20 52 Q70 50 118 52" stroke="#7A5233" stroke-width="2" fill="none"/><path d="M44 26 L98 76" stroke="#6B4A2E" stroke-width="4" stroke-linecap="round"/><ellipse cx="99" cy="76" rx="10" ry="4" fill="#6B4A2E" transform="rotate(42 99 76)"/><path d="M62 30 L60 48" stroke="#3E7C59" stroke-width="10" stroke-linecap="round"/><path d="M62 35 L76 44" stroke="#3E7C59" stroke-width="5" stroke-linecap="round"/><circle cx="63" cy="20" r="8" fill="#E8B98F"/></svg>
+</section>
+<section id="bdc-activity">
+<p class="colhead">Outbound calls per person, per day</p>
+<h2 class="title">BDC Activity</h2>
+<div class="act-grid">
+<div class="act-row act-headrow"><p class="act-name act-h">Week of</p><div class="act-weeks"><div class="act-col act-hcol"><p class="act-h">Nov 2</p></div><div class="act-col act-hcol"><p class="act-h">Nov 9</p></div><div class="act-col act-hcol"><p class="act-h">Nov 16</p></div><div class="act-col act-hcol"><p class="act-h">Nov 23</p></div><div class="act-col act-hcol"><p class="act-h">Nov 30</p></div></div><p class="act-last act-h">Last week</p></div>
+<div class="act-row"><p class="act-name">Hattie</p><div class="act-weeks"><div class="act-col"><p class="act-val">0</p><div class="act-bar act-zero" style="height:3px"></div></div><div class="act-col"><p class="act-val">1.2</p><div class="act-bar" style="height:6px"></div></div><div class="act-col"><p class="act-val">3.8</p><div class="act-bar" style="height:19px"></div></div><div class="act-col"><p class="act-val">10.8</p><div class="act-bar" style="height:54px"></div></div><div class="act-col"><p class="act-val">10.5</p><div class="act-bar" style="height:52px"></div></div></div><p class="act-last">10.5</p></div>
+<div class="act-row"><p class="act-name">Maddi</p><div class="act-weeks"><div class="act-col"><p class="act-val">5.2</p><div class="act-bar" style="height:26px"></div></div><div class="act-col"><p class="act-val">6.5</p><div class="act-bar" style="height:32px"></div></div><div class="act-col"><p class="act-val">5.8</p><div class="act-bar" style="height:29px"></div></div><div class="act-col"><p class="act-val">11.4</p><div class="act-bar" style="height:57px"></div></div><div class="act-col"><p class="act-val">10.5</p><div class="act-bar" style="height:52px"></div></div></div><p class="act-last">10.5</p></div>
+<div class="act-row"><p class="act-name">Shane</p><div class="act-weeks"><div class="act-col"><p class="act-val">0</p><div class="act-bar act-zero" style="height:3px"></div></div><div class="act-col"><p class="act-val">0.3</p><div class="act-bar" style="height:3px"></div></div><div class="act-col"><p class="act-val">1.3</p><div class="act-bar" style="height:6px"></div></div><div class="act-col"><p class="act-val">1.0</p><div class="act-bar" style="height:5px"></div></div><div class="act-col"><p class="act-val">3.5</p><div class="act-bar" style="height:18px"></div></div></div><p class="act-last">3.5</p></div>
+<div class="act-row"><p class="act-name">Justin</p><div class="act-weeks"><div class="act-col"><p class="act-val">4.0</p><div class="act-bar" style="height:20px"></div></div><div class="act-col"><p class="act-val">1.7</p><div class="act-bar" style="height:8px"></div></div><div class="act-col"><p class="act-val">2.2</p><div class="act-bar" style="height:11px"></div></div><div class="act-col"><p class="act-val">1.8</p><div class="act-bar" style="height:9px"></div></div><div class="act-col"><p class="act-val">0.8</p><div class="act-bar" style="height:4px"></div></div></div><p class="act-last">0.8</p></div>
+<div class="act-row"><p class="act-name">Wyatt</p><div class="act-weeks"><div class="act-col"><p class="act-val">0</p><div class="act-bar act-zero" style="height:3px"></div></div><div class="act-col"><p class="act-val">0</p><div class="act-bar act-zero" style="height:3px"></div></div><div class="act-col"><p class="act-val">0</p><div class="act-bar act-zero" style="height:3px"></div></div><div class="act-col"><p class="act-val">0</p><div class="act-bar act-zero" style="height:3px"></div></div><div class="act-col"><p class="act-val">0</p><div class="act-bar act-zero" style="height:3px"></div></div></div><p class="act-last">0</p></div>
+</div>
+<p class="act-foot">Car Wars outbound calls per open day (Mon to Sat, Thanksgiving week has 5). Counts click to call only.</p>
+<div class="teamstat"><p class="teambig">25 calls a day</p><p class="teamsmall">whole BDC, last week (9 a day in week one)</p></div>
 </section>
 <section id="traditional">
 <h2 class="title">Traditional Process</h2>
