@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lead Flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#FFFFFF;overflow:hidden}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#stage{position:relative;width:1920px;height:1080px;flex:none;transform-origin:center center;background:#FFFFFF;overflow:hidden}
+#stage > section{position:absolute;left:0;top:0;width:1920px;height:1080px;display:none}
+#stage > section.active{display:flex}
+svg.arrow,svg.engarrow,svg.ra{background:none;display:block;flex:none}
+.box ul{list-style:disc}
+#ui{position:fixed;right:14px;bottom:12px;display:flex;gap:8px;align-items:center;font:14px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#8AA596;opacity:.25;transition:opacity .2s}
+#ui:hover{opacity:1}
+#ui button{font:inherit;color:#1F3A2E;background:#F4F6F1;border:1px solid #CFDCD3;border-radius:6px;padding:6px 10px;cursor:pointer}
+body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1F3A2E; }
+section { padding: 128px; background: #FFFFFF; color: #1F3A2E; display: flex; flex-direction: column; box-sizing: border-box; }
+.title { font-size: 48px; font-weight: 700; line-height: 1.1; margin: 0 0 20px 0; color: #1F3A2E; }
+.main { display: flex; gap: 48px; align-items: flex-start; }
+.left { display: flex; flex-direction: column; align-items: flex-start; }
+.right { width: 612px; display: flex; flex-direction: column; gap: 20px; }
+.top { display: flex; gap: 32px; align-items: flex-start; }
+.col { display: flex; flex-direction: column; align-items: flex-start; }
+.c-phone { width: 372px; }
+.c-net { width: 600px; }
+.colhead { font-size: 28px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #3E7C59; margin: 0 0 10px 0; }
+.pill { font-size: 24px; font-weight: 600; line-height: 1.3; padding: 2px 10px; border-radius: 3px; margin: 0; transform: rotate(-0.6deg); }
+.arrow { width: 14px; height: 20px; background: #8AA596; margin: 4px 0 4px 24px; }
+.ra { width: 28px; height: 14px; background: #8AA596; }
+.row { display: flex; align-items: center; gap: 12px; }
+.note { font-size: 24px; font-weight: 600; color: #4A6355; margin: 0; }
+.notegap { margin: 14px 0 0 0; }
+.lead { font-size: 24px; font-weight: 600; color: #3E7C59; margin: 0 0 6px 0; }
+.chain { display: flex; flex-direction: column; align-items: flex-start; margin-top: 28px; }
+.say { font-size: 32px; font-weight: 700; color: #1F3A2E; margin: 16px 0 0 0; }
+.box { box-sizing: border-box; width: 612px; padding: 22px 28px; border-radius: 0px; }
+.box .colhead { color: #1F3A2E; }
+.box-bdc { background: #B3DAE9; }
+.box-plain { background: #E3ECE2; }
+.box ul { font-size: 24px; line-height: 1.35; margin: 0; padding-left: 32px; color: #1F3A2E; }
+.key { position: absolute; right: 128px; bottom: 128px; width: 560px; display: flex; justify-content: flex-end; gap: 12px; }
+.bdc { background: #B3DAE9; color: #1F3A2E; }
+.sales { background: #F7E27A; color: #1F3A2E; }
+.both { background: linear-gradient(90deg, #B3DAE9 50%, #F7E27A 50%); color: #1F3A2E; }
+.mgr { background: #FFFFFF; border-bottom: 3px solid #1F3A2E; color: #1F3A2E; }
+.nope { background: #EE8F84; color: #3A120E; }
+.start { background: #FFFFFF; color: #1F3A2E; font-weight: 700; transform: none; padding-left: 0; }
+.big { font-size: 32px; padding: 4px 14px; }
+.flow { display: flex; flex-direction: column; align-items: flex-start; }
+.arrow-big { width: 18px; height: 24px; background: #8AA596; margin: 2px 0 2px 32px; }
+.owner { position: absolute; left: 980px; width: 684px; box-sizing: border-box; padding: 20px 32px; border-radius: 20px; }
+.owner-bdc { top: 279px; height: 284px; background: #B3DAE9; }
+.owner-sales { top: 591px; height: 128px; background: #F7E27A; }
+.owner .colhead { color: #1F3A2E; }
+.owner .say { margin: 0; }
+.hw { font-family: 'Caveat', cursive; font-size: 38px; font-weight: 600; line-height: 1; color: #4A6355; margin: 0 0 6px 6px; }
+.step { display: flex; flex-direction: column; align-items: flex-start; }
+.engrow { display: flex; align-items: center; gap: 14px; margin: 2px 0 2px 18px; }
+.engarrow { width: 18px; height: 40px; background: #8AA596; }
+.engrow .hw { margin: 0; }
+.box-sales { background: #F7E27A; }
+.fragment { opacity: 0; transform: translateX(-40px); transition: opacity 450ms ease, transform 450ms ease; }
+.fragment.visible { opacity: 1; transform: translateX(0px); }
+.callout { position: absolute; width: 520px; box-sizing: border-box; padding: 20px 28px; background: #FBFCF9; border: 3px solid #3E7C59; border-radius: 18px; box-shadow: 0 12px 32px rgba(31, 58, 46, 0.22); }
+.callbig { font-size: 32px; font-weight: 700; line-height: 1.2; color: #1F3A2E; margin: 0; }
+.callsmall { font-size: 24px; font-weight: 600; color: #3E7C59; margin: 6px 0 0 0; }
+.callout.fragment.visible { opacity: 0; transform: translateX(0px); }
+.callout.fragment.current-fragment { opacity: 1; }
+.water { position: absolute; left: 128px; top: 320px; width: 1664px; height: 600px; background: #DDEDF2; border-radius: 48px; }
+.dock { position: absolute; font-size: 40px; font-weight: 700; line-height: 1.3; padding: 6px 22px; border-radius: 4px; margin: 0; color: #1F3A2E; transform: rotate(-1deg); }
+.dock-appt { background: #F7E27A; }
+.boat { position: absolute; }
+
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<section id="page2">
+<h2 class="title">Current Process</h2>
+<div class="main">
+<div class="left">
+<div class="top">
+<div class="col c-phone">
+<p class="colhead">Phone lead</p>
+<div class="step fragment" data-fragment-index="1"><p class="lead">Answer in 1 minute</p></div>
+<div class="step fragment" data-fragment-index="2"><p class="hw">engagement</p><p class="pill bdc">Name, number, VOI</p></div>
+<div class="step fragment" data-fragment-index="4"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Turn to salesperson</p></div>
+<div class="step fragment" data-fragment-index="6"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><div class="row"><p class="pill sales">Follow up</p><p class="pill nope">Video</p></div></div>
+<div class="step fragment" data-fragment-index="7"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p></div>
+<div class="step fragment" data-fragment-index="8"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p></div>
+</div>
+<div class="col c-net">
+<p class="colhead">Internet lead</p>
+<div class="step fragment" data-fragment-index="2"><p class="pill bdc">Text / email / maybe call</p></div>
+<div class="step fragment" data-fragment-index="4"><div class="engrow"><svg class="engarrow" width="18" height="40" viewBox="0 0 18 40" aria-hidden="true"><path d="M5 0h8v26h5L9 40 0 26h5z" fill="#8AA596"/></svg><p class="hw">engagement</p></div><p class="pill sales">Turn to salesperson</p></div>
+<div class="step fragment" data-fragment-index="6"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><div class="row"><p class="pill sales">Follow up</p><p class="pill nope">Video</p></div></div>
+<div class="step fragment" data-fragment-index="7"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p></div>
+<div class="step fragment" data-fragment-index="8"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p></div>
+<div class="step fragment" data-fragment-index="9"><p class="note notegap">No engagement → goes to BDC follow up</p></div>
+</div>
+</div>
+<div class="chain">
+<p class="colhead">Appointment to dead deal</p>
+<div class="step fragment" data-fragment-index="10"><div class="row"><p class="pill sales">Appointments</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill sales">Showroom visits</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill sales">Mark dead</p></div></div>
+<div class="step fragment" data-fragment-index="11"><p class="say">All up to the salesperson</p></div>
+</div>
+</div>
+<div class="right">
+<div class="box box-bdc fragment" data-fragment-index="12">
+<p class="colhead">Other activities</p>
+<ul>
+<li>KBB</li>
+<li>Active chat</li>
+</ul>
+</div>
+<div class="box box-plain fragment" data-fragment-index="13">
+<p class="colhead">Management responsibility</p>
+<ul>
+<li>Leads distributed</li>
+<li>Leads answered</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="key"><p class="pill bdc">BDC</p><p class="pill sales">Salesperson</p></div>
+<div class="callout fragment" data-fragment-index="3" style="left:340px; top:250px"><p class="callbig">% of customers that respond</p><p class="callsmall">BDC pay plan is based on this</p></div>
+</section>
+<section id="engagement">
+<div class="water"></div>
+<p class="colhead">Engagement</p>
+<h2 class="title">Does engagement % really reflect BDC effectiveness?</h2>
+<p class="dock bdc" style="left:168px; top:556px">Engagement</p>
+<p class="dock dock-appt" style="left:1452px; top:556px">Appointment</p>
+<svg class="boat" viewBox="0 0 130 80" width="150" height="92" aria-label="Rowboat" style="left:490px; top:460px"><g transform="translate(130 0) scale(-1 1)"><path d="M2 58 H14 M6 64 H18" stroke="#8FB9C7" stroke-width="3" stroke-linecap="round"/><path d="M16 50 Q70 46 114 48 Q126 49 123 54 L110 68 Q70 72 32 68 Z" fill="#9C6B43"/><path d="M20 52 Q70 50 118 52" stroke="#7A5233" stroke-width="2" fill="none"/><path d="M44 26 L98 76" stroke="#6B4A2E" stroke-width="4" stroke-linecap="round"/><ellipse cx="99" cy="76" rx="10" ry="4" fill="#6B4A2E" transform="rotate(42 99 76)"/><path d="M62 30 L60 48" stroke="#3E7C59" stroke-width="10" stroke-linecap="round"/><path d="M62 35 L76 44" stroke="#3E7C59" stroke-width="5" stroke-linecap="round"/><circle cx="63" cy="20" r="8" fill="#E8B98F"/></g></svg>
+<svg class="boat" viewBox="0 0 130 80" width="150" height="92" aria-label="Rowboat" style="left:560px; top:650px"><g transform="translate(130 0) scale(-1 1)"><path d="M2 58 H14 M6 64 H18" stroke="#8FB9C7" stroke-width="3" stroke-linecap="round"/><path d="M16 50 Q70 46 114 48 Q126 49 123 54 L110 68 Q70 72 32 68 Z" fill="#9C6B43"/><path d="M20 52 Q70 50 118 52" stroke="#7A5233" stroke-width="2" fill="none"/><path d="M44 26 L98 76" stroke="#6B4A2E" stroke-width="4" stroke-linecap="round"/><ellipse cx="99" cy="76" rx="10" ry="4" fill="#6B4A2E" transform="rotate(42 99 76)"/><path d="M62 30 L60 48" stroke="#3E7C59" stroke-width="10" stroke-linecap="round"/><path d="M62 35 L76 44" stroke="#3E7C59" stroke-width="5" stroke-linecap="round"/><circle cx="63" cy="20" r="8" fill="#E8B98F"/></g></svg>
+<svg class="boat" viewBox="0 0 130 80" width="150" height="92" aria-label="Rowboat" style="left:1200px; top:560px; transform:rotate(0deg)"><path d="M2 58 H14 M6 64 H18" stroke="#8FB9C7" stroke-width="3" stroke-linecap="round"/><path d="M16 50 Q70 46 114 48 Q126 49 123 54 L110 68 Q70 72 32 68 Z" fill="#9C6B43"/><path d="M20 52 Q70 50 118 52" stroke="#7A5233" stroke-width="2" fill="none"/><path d="M44 26 L98 76" stroke="#6B4A2E" stroke-width="4" stroke-linecap="round"/><ellipse cx="99" cy="76" rx="10" ry="4" fill="#6B4A2E" transform="rotate(42 99 76)"/><path d="M62 30 L60 48" stroke="#3E7C59" stroke-width="10" stroke-linecap="round"/><path d="M62 35 L76 44" stroke="#3E7C59" stroke-width="5" stroke-linecap="round"/><circle cx="63" cy="20" r="8" fill="#E8B98F"/></svg>
+<svg class="boat" viewBox="0 0 130 80" width="150" height="92" aria-label="Rowboat" style="left:820px; top:360px; transform:rotate(-75deg)"><path d="M2 58 H14 M6 64 H18" stroke="#8FB9C7" stroke-width="3" stroke-linecap="round"/><path d="M16 50 Q70 46 114 48 Q126 49 123 54 L110 68 Q70 72 32 68 Z" fill="#9C6B43"/><path d="M20 52 Q70 50 118 52" stroke="#7A5233" stroke-width="2" fill="none"/><path d="M44 26 L98 76" stroke="#6B4A2E" stroke-width="4" stroke-linecap="round"/><ellipse cx="99" cy="76" rx="10" ry="4" fill="#6B4A2E" transform="rotate(42 99 76)"/><path d="M62 30 L60 48" stroke="#3E7C59" stroke-width="10" stroke-linecap="round"/><path d="M62 35 L76 44" stroke="#3E7C59" stroke-width="5" stroke-linecap="round"/><circle cx="63" cy="20" r="8" fill="#E8B98F"/></svg>
+<svg class="boat" viewBox="0 0 130 80" width="150" height="92" aria-label="Rowboat" style="left:940px; top:690px; transform:rotate(160deg)"><path d="M2 58 H14 M6 64 H18" stroke="#8FB9C7" stroke-width="3" stroke-linecap="round"/><path d="M16 50 Q70 46 114 48 Q126 49 123 54 L110 68 Q70 72 32 68 Z" fill="#9C6B43"/><path d="M20 52 Q70 50 118 52" stroke="#7A5233" stroke-width="2" fill="none"/><path d="M44 26 L98 76" stroke="#6B4A2E" stroke-width="4" stroke-linecap="round"/><ellipse cx="99" cy="76" rx="10" ry="4" fill="#6B4A2E" transform="rotate(42 99 76)"/><path d="M62 30 L60 48" stroke="#3E7C59" stroke-width="10" stroke-linecap="round"/><path d="M62 35 L76 44" stroke="#3E7C59" stroke-width="5" stroke-linecap="round"/><circle cx="63" cy="20" r="8" fill="#E8B98F"/></svg>
+<svg class="boat" viewBox="0 0 130 80" width="150" height="92" aria-label="Rowboat" style="left:1030px; top:430px"><path d="M2 58 H14 M6 64 H18" stroke="#8FB9C7" stroke-width="3" stroke-linecap="round"/><path d="M16 50 Q70 46 114 48 Q126 49 123 54 L110 68 Q70 72 32 68 Z" fill="#9C6B43"/><path d="M20 52 Q70 50 118 52" stroke="#7A5233" stroke-width="2" fill="none"/><path d="M44 26 L98 76" stroke="#6B4A2E" stroke-width="4" stroke-linecap="round"/><ellipse cx="99" cy="76" rx="10" ry="4" fill="#6B4A2E" transform="rotate(42 99 76)"/><path d="M62 30 L60 48" stroke="#3E7C59" stroke-width="10" stroke-linecap="round"/><path d="M62 35 L76 44" stroke="#3E7C59" stroke-width="5" stroke-linecap="round"/><circle cx="63" cy="20" r="8" fill="#E8B98F"/></svg>
+</section>
+<section id="traditional">
+<h2 class="title">Traditional Process</h2>
+<div class="main">
+<div class="left">
+<div class="top">
+<div class="col c-phone">
+<p class="colhead">Phone lead</p>
+<div class="step fragment" data-fragment-index="1"><p class="pill bdc">Follow up</p></div>
+<div class="step fragment" data-fragment-index="2"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Follow up</p></div>
+<div class="step fragment" data-fragment-index="3"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Follow up</p></div>
+<div class="step fragment" data-fragment-index="4"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Appointment set</p></div>
+</div>
+<div class="col c-net">
+<p class="colhead">Internet lead</p>
+<div class="step fragment" data-fragment-index="1"><p class="pill bdc">Text / email / call</p></div>
+<div class="step fragment" data-fragment-index="2"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Follow up</p></div>
+<div class="step fragment" data-fragment-index="3"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Follow up</p></div>
+<div class="step fragment" data-fragment-index="4"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Appointment set</p></div>
+</div>
+</div>
+<div class="step fragment" data-fragment-index="5"><p class="say" style="margin-top:24px">BDC follows up until an appointment is set</p></div>
+<div class="chain" style="margin-top:40px">
+<p class="colhead">Appointment to the sale</p>
+<div class="step fragment" data-fragment-index="6"><div class="row"><p class="pill sales">Showroom visit</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill sales">Turn to salesperson</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p></div></div>
+<div class="step fragment" data-fragment-index="7"><p class="say">Salesperson owns it from the showroom visit</p></div>
+</div>
+</div>
+<div class="right">
+<div class="box box-bdc fragment" data-fragment-index="8">
+<p class="colhead">BDC</p>
+<ul>
+<li>Follows up on every lead</li>
+<li>Sets the appointment</li>
+</ul>
+</div>
+<div class="box box-sales fragment" data-fragment-index="9">
+<p class="colhead">Salesperson</p>
+<ul>
+<li>Takes the showroom visit</li>
+<li>Follows up after the visit</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="key"><p class="pill bdc">BDC</p><p class="pill sales">Salesperson</p></div>
+</section>
+<section id="page1">
+<h2 class="title">Combined Process</h2>
+<div class="main">
+<div class="left">
+<div class="top">
+<div class="col c-phone">
+<p class="colhead">Phone lead</p>
+<div class="step fragment" data-fragment-index="1"><p class="pill sales">Straight to salesperson</p></div>
+<div class="step fragment" data-fragment-index="2"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Follow up</p></div>
+<div class="step fragment" data-fragment-index="3"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p></div>
+<div class="step fragment" data-fragment-index="4"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Follow up</p></div>
+<div class="step fragment" data-fragment-index="5"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p></div>
+</div>
+<div class="col c-net">
+<p class="colhead">Internet lead</p>
+<div class="step fragment" data-fragment-index="1"><div class="row"><p class="pill bdc">Call / text / email</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill both">Impersonation</p></div></div>
+<div class="step fragment" data-fragment-index="2"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Video</p></div>
+<div class="step fragment" data-fragment-index="3"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill both">Work alongside salesperson</p></div>
+<div class="step fragment" data-fragment-index="4"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><div class="row"><p class="pill sales">Follow up</p><p class="pill sales">Video</p></div></div>
+<div class="step fragment" data-fragment-index="5"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Follow up</p></div>
+<div class="step fragment" data-fragment-index="6"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p></div>
+<div class="step fragment" data-fragment-index="7"><p class="note notegap">No engagement → goes to BDC follow up</p></div>
+</div>
+</div>
+<div class="chain">
+<p class="colhead">Appointment to dead deal</p>
+<div class="step fragment" data-fragment-index="8"><div class="row"><p class="pill sales">Appointments</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill sales">Showroom visits</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p><p class="pill bdc">Follow up</p></div></div>
+<div class="step fragment" data-fragment-index="9"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><div class="row"><p class="pill mgr">Manager marks dead</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M28 4H11V0L0 7l11 7v-4h17z" fill="#8AA596"/></svg><p class="pill bdc">BDC reviews dead deals</p></div></div>
+</div>
+</div>
+<div class="right">
+<div class="box box-bdc fragment" data-fragment-index="10">
+<p class="colhead">Other activities</p>
+<ul>
+<li>KBB</li>
+<li>Active chat</li>
+<li>Follow up</li>
+<li>Ongoing engaged follow up</li>
+<li>Appointment confirmations</li>
+<li>Appointment reschedules</li>
+<li>Unsold showroom visit</li>
+</ul>
+</div>
+<div class="box box-plain fragment" data-fragment-index="11">
+<p class="colhead">Management responsibility</p>
+<ul>
+<li>Leads distributed</li>
+<li>Leads answered</li>
+<li>Training / development for BDC AND sales: meetings, 1-on-1s</li>
+<li>Numbers provided</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="key"><p class="pill bdc">BDC</p><p class="pill sales">Salesperson</p><p class="pill mgr">Manager</p></div>
+</section>
+<section id="rowing">
+<div class="water"></div>
+<p class="colhead">Engagement</p>
+<h2 class="title">Every boat rowing toward the sale</h2>
+<p class="dock bdc" style="left:168px; top:556px">Engagement</p>
+<p class="dock dock-appt" style="left:1452px; top:500px; width:320px; box-sizing:border-box">Appointment<br>Visit<br>Sale</p>
+<svg class="boat" viewBox="0 0 130 80" width="150" height="92" aria-label="Rowboat heading toward the sale" style="left:470px; top:420px"><path d="M2 58 H14 M6 64 H18" stroke="#8FB9C7" stroke-width="3" stroke-linecap="round"/><path d="M16 50 Q70 46 114 48 Q126 49 123 54 L110 68 Q70 72 32 68 Z" fill="#9C6B43"/><path d="M20 52 Q70 50 118 52" stroke="#7A5233" stroke-width="2" fill="none"/><path d="M44 26 L98 76" stroke="#6B4A2E" stroke-width="4" stroke-linecap="round"/><ellipse cx="99" cy="76" rx="10" ry="4" fill="#6B4A2E" transform="rotate(42 99 76)"/><path d="M62 30 L60 48" stroke="#3E7C59" stroke-width="10" stroke-linecap="round"/><path d="M62 35 L76 44" stroke="#3E7C59" stroke-width="5" stroke-linecap="round"/><circle cx="63" cy="20" r="8" fill="#E8B98F"/></svg>
+<svg class="boat" viewBox="0 0 130 80" width="150" height="92" aria-label="Rowboat heading toward the sale" style="left:560px; top:640px"><path d="M2 58 H14 M6 64 H18" stroke="#8FB9C7" stroke-width="3" stroke-linecap="round"/><path d="M16 50 Q70 46 114 48 Q126 49 123 54 L110 68 Q70 72 32 68 Z" fill="#9C6B43"/><path d="M20 52 Q70 50 118 52" stroke="#7A5233" stroke-width="2" fill="none"/><path d="M44 26 L98 76" stroke="#6B4A2E" stroke-width="4" stroke-linecap="round"/><ellipse cx="99" cy="76" rx="10" ry="4" fill="#6B4A2E" transform="rotate(42 99 76)"/><path d="M62 30 L60 48" stroke="#3E7C59" stroke-width="10" stroke-linecap="round"/><path d="M62 35 L76 44" stroke="#3E7C59" stroke-width="5" stroke-linecap="round"/><circle cx="63" cy="20" r="8" fill="#E8B98F"/></svg>
+<svg class="boat" viewBox="0 0 130 80" width="150" height="92" aria-label="Rowboat heading toward the sale" style="left:760px; top:360px"><path d="M2 58 H14 M6 64 H18" stroke="#8FB9C7" stroke-width="3" stroke-linecap="round"/><path d="M16 50 Q70 46 114 48 Q126 49 123 54 L110 68 Q70 72 32 68 Z" fill="#9C6B43"/><path d="M20 52 Q70 50 118 52" stroke="#7A5233" stroke-width="2" fill="none"/><path d="M44 26 L98 76" stroke="#6B4A2E" stroke-width="4" stroke-linecap="round"/><ellipse cx="99" cy="76" rx="10" ry="4" fill="#6B4A2E" transform="rotate(42 99 76)"/><path d="M62 30 L60 48" stroke="#3E7C59" stroke-width="10" stroke-linecap="round"/><path d="M62 35 L76 44" stroke="#3E7C59" stroke-width="5" stroke-linecap="round"/><circle cx="63" cy="20" r="8" fill="#E8B98F"/></svg>
+<svg class="boat" viewBox="0 0 130 80" width="150" height="92" aria-label="Rowboat heading toward the sale" style="left:850px; top:520px"><path d="M2 58 H14 M6 64 H18" stroke="#8FB9C7" stroke-width="3" stroke-linecap="round"/><path d="M16 50 Q70 46 114 48 Q126 49 123 54 L110 68 Q70 72 32 68 Z" fill="#9C6B43"/><path d="M20 52 Q70 50 118 52" stroke="#7A5233" stroke-width="2" fill="none"/><path d="M44 26 L98 76" stroke="#6B4A2E" stroke-width="4" stroke-linecap="round"/><ellipse cx="99" cy="76" rx="10" ry="4" fill="#6B4A2E" transform="rotate(42 99 76)"/><path d="M62 30 L60 48" stroke="#3E7C59" stroke-width="10" stroke-linecap="round"/><path d="M62 35 L76 44" stroke="#3E7C59" stroke-width="5" stroke-linecap="round"/><circle cx="63" cy="20" r="8" fill="#E8B98F"/></svg>
+<svg class="boat" viewBox="0 0 130 80" width="150" height="92" aria-label="Rowboat heading toward the sale" style="left:1000px; top:690px"><path d="M2 58 H14 M6 64 H18" stroke="#8FB9C7" stroke-width="3" stroke-linecap="round"/><path d="M16 50 Q70 46 114 48 Q126 49 123 54 L110 68 Q70 72 32 68 Z" fill="#9C6B43"/><path d="M20 52 Q70 50 118 52" stroke="#7A5233" stroke-width="2" fill="none"/><path d="M44 26 L98 76" stroke="#6B4A2E" stroke-width="4" stroke-linecap="round"/><ellipse cx="99" cy="76" rx="10" ry="4" fill="#6B4A2E" transform="rotate(42 99 76)"/><path d="M62 30 L60 48" stroke="#3E7C59" stroke-width="10" stroke-linecap="round"/><path d="M62 35 L76 44" stroke="#3E7C59" stroke-width="5" stroke-linecap="round"/><circle cx="63" cy="20" r="8" fill="#E8B98F"/></svg>
+<svg class="boat" viewBox="0 0 130 80" width="150" height="92" aria-label="Rowboat heading toward the sale" style="left:1080px; top:410px"><path d="M2 58 H14 M6 64 H18" stroke="#8FB9C7" stroke-width="3" stroke-linecap="round"/><path d="M16 50 Q70 46 114 48 Q126 49 123 54 L110 68 Q70 72 32 68 Z" fill="#9C6B43"/><path d="M20 52 Q70 50 118 52" stroke="#7A5233" stroke-width="2" fill="none"/><path d="M44 26 L98 76" stroke="#6B4A2E" stroke-width="4" stroke-linecap="round"/><ellipse cx="99" cy="76" rx="10" ry="4" fill="#6B4A2E" transform="rotate(42 99 76)"/><path d="M62 30 L60 48" stroke="#3E7C59" stroke-width="10" stroke-linecap="round"/><path d="M62 35 L76 44" stroke="#3E7C59" stroke-width="5" stroke-linecap="round"/><circle cx="63" cy="20" r="8" fill="#E8B98F"/></svg>
+<svg class="boat" viewBox="0 0 130 80" width="150" height="92" aria-label="Rowboat heading toward the sale" style="left:1240px; top:580px"><path d="M2 58 H14 M6 64 H18" stroke="#8FB9C7" stroke-width="3" stroke-linecap="round"/><path d="M16 50 Q70 46 114 48 Q126 49 123 54 L110 68 Q70 72 32 68 Z" fill="#9C6B43"/><path d="M20 52 Q70 50 118 52" stroke="#7A5233" stroke-width="2" fill="none"/><path d="M44 26 L98 76" stroke="#6B4A2E" stroke-width="4" stroke-linecap="round"/><ellipse cx="99" cy="76" rx="10" ry="4" fill="#6B4A2E" transform="rotate(42 99 76)"/><path d="M62 30 L60 48" stroke="#3E7C59" stroke-width="10" stroke-linecap="round"/><path d="M62 35 L76 44" stroke="#3E7C59" stroke-width="5" stroke-linecap="round"/><circle cx="63" cy="20" r="8" fill="#E8B98F"/></svg>
+</section>
+<section id="optionc">
+<h2 class="title">Option C</h2>
+<div class="main">
+<div class="left">
+<div class="top">
+<div class="col c-phone">
+<p class="colhead">Phone lead</p>
+<div class="step fragment" data-fragment-index="1"><p class="lead">Answer in 1 minute</p></div>
+<div class="step fragment" data-fragment-index="2"><p class="hw">engagement</p><p class="pill bdc">Name, number, VOI</p></div>
+<div class="step fragment" data-fragment-index="4"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Turn to salesperson</p></div>
+<div class="step fragment" data-fragment-index="6"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><div class="row"><p class="pill sales">Follow up</p><p class="pill nope">Video</p></div></div>
+<div class="step fragment" data-fragment-index="7"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p></div>
+<div class="step fragment" data-fragment-index="8"><div class="engrow"><svg class="engarrow" width="18" height="40" viewBox="0 0 18 40" aria-hidden="true"><path d="M5 0h8v26h5L9 40 0 26h5z" fill="#8AA596"/></svg><p class="hw">after 8 days</p></div><p class="pill bdc">Follow up</p></div>
+<div class="step fragment" data-fragment-index="9"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Follow up</p></div>
+</div>
+<div class="col c-net">
+<p class="colhead">Internet lead</p>
+<div class="step fragment" data-fragment-index="2"><p class="pill bdc">Text / email / maybe call</p></div>
+<div class="step fragment" data-fragment-index="4"><div class="engrow"><svg class="engarrow" width="18" height="40" viewBox="0 0 18 40" aria-hidden="true"><path d="M5 0h8v26h5L9 40 0 26h5z" fill="#8AA596"/></svg><p class="hw">engagement</p></div><p class="pill sales">Turn to salesperson</p></div>
+<div class="step fragment" data-fragment-index="6"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><div class="row"><p class="pill sales">Follow up</p><p class="pill nope">Video</p></div></div>
+<div class="step fragment" data-fragment-index="7"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p></div>
+<div class="step fragment" data-fragment-index="8"><div class="engrow"><svg class="engarrow" width="18" height="40" viewBox="0 0 18 40" aria-hidden="true"><path d="M5 0h8v26h5L9 40 0 26h5z" fill="#8AA596"/></svg><p class="hw">after 8 days</p></div><p class="pill bdc">Follow up</p></div>
+<div class="step fragment" data-fragment-index="9"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Follow up</p></div>
+</div>
+</div>
+<div class="chain">
+<p class="colhead">Appointment to dead deal</p>
+<div class="step fragment" data-fragment-index="11"><div class="row"><p class="pill sales">Appointments</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill sales">Showroom visits</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill sales">Mark dead</p></div></div>
+<div class="step fragment" data-fragment-index="12"><p class="say">Salesperson follows up 8 days, then BDC takes over</p></div>
+</div>
+</div>
+<div class="right">
+<div class="box box-bdc fragment" data-fragment-index="13">
+<p class="colhead">Other activities</p>
+<ul>
+<li>KBB</li>
+<li>Active chat</li>
+</ul>
+</div>
+<div class="box box-plain fragment" data-fragment-index="14">
+<p class="colhead">Management responsibility</p>
+<ul>
+<li>Leads distributed</li>
+<li>Leads answered</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="key"><p class="pill bdc">BDC</p><p class="pill sales">Salesperson</p></div>
+<div class="callout fragment" data-fragment-index="3" style="left:340px; top:250px"><p class="callbig">% of customers that respond</p><p class="callsmall">BDC pay plan is based on this</p></div>
+<div class="callout fragment" data-fragment-index="5" style="left:860px; top:262px"><p class="callbig">% of customers that respond</p><p class="callsmall">BDC pay plan is based on this</p></div>
+</section>
+<section id="current-done">
+<h2 class="title">Current Process</h2>
+<div class="main">
+<div class="left">
+<div class="top">
+<div class="col c-phone">
+<p class="colhead">Phone lead</p>
+<div class="step"><p class="lead">Answer in 1 minute</p></div>
+<div class="step"><p class="hw">engagement</p><p class="pill bdc">Name, number, VOI</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Turn to salesperson</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><div class="row"><p class="pill sales">Follow up</p><p class="pill nope">Video</p></div></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p></div>
+</div>
+<div class="col c-net">
+<p class="colhead">Internet lead</p>
+<div class="step"><p class="pill bdc">Text / email / maybe call</p></div>
+<div class="step"><div class="engrow"><svg class="engarrow" width="18" height="40" viewBox="0 0 18 40" aria-hidden="true"><path d="M5 0h8v26h5L9 40 0 26h5z" fill="#8AA596"/></svg><p class="hw">engagement</p></div><p class="pill sales">Turn to salesperson</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><div class="row"><p class="pill sales">Follow up</p><p class="pill nope">Video</p></div></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p></div>
+<div class="step"><p class="note notegap">No engagement → goes to BDC follow up</p></div>
+</div>
+</div>
+<div class="chain">
+<p class="colhead">Appointment to dead deal</p>
+<div class="step"><div class="row"><p class="pill sales">Appointments</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill sales">Showroom visits</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill sales">Mark dead</p></div></div>
+<div class="step"><p class="say">All up to the salesperson</p></div>
+</div>
+</div>
+<div class="right">
+<div class="box box-bdc">
+<p class="colhead">Other activities</p>
+<ul>
+<li>KBB</li>
+<li>Active chat</li>
+</ul>
+</div>
+<div class="box box-plain">
+<p class="colhead">Management responsibility</p>
+<ul>
+<li>Leads distributed</li>
+<li>Leads answered</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="key"><p class="pill bdc">BDC</p><p class="pill sales">Salesperson</p></div>
+</section>
+<section id="traditional-done">
+<h2 class="title">Traditional Process</h2>
+<div class="main">
+<div class="left">
+<div class="top">
+<div class="col c-phone">
+<p class="colhead">Phone lead</p>
+<div class="step"><p class="pill bdc">Follow up</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Follow up</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Follow up</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Appointment set</p></div>
+</div>
+<div class="col c-net">
+<p class="colhead">Internet lead</p>
+<div class="step"><p class="pill bdc">Text / email / call</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Follow up</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Follow up</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Appointment set</p></div>
+</div>
+</div>
+<div class="step"><p class="say" style="margin-top:24px">BDC follows up until an appointment is set</p></div>
+<div class="chain" style="margin-top:40px">
+<p class="colhead">Appointment to the sale</p>
+<div class="step"><div class="row"><p class="pill sales">Showroom visit</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill sales">Turn to salesperson</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p></div></div>
+<div class="step"><p class="say">Salesperson owns it from the showroom visit</p></div>
+</div>
+</div>
+<div class="right">
+<div class="box box-bdc">
+<p class="colhead">BDC</p>
+<ul>
+<li>Follows up on every lead</li>
+<li>Sets the appointment</li>
+</ul>
+</div>
+<div class="box box-sales">
+<p class="colhead">Salesperson</p>
+<ul>
+<li>Takes the showroom visit</li>
+<li>Follows up after the visit</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="key"><p class="pill bdc">BDC</p><p class="pill sales">Salesperson</p></div>
+</section>
+<section id="combined-done">
+<h2 class="title">Combined Process</h2>
+<div class="main">
+<div class="left">
+<div class="top">
+<div class="col c-phone">
+<p class="colhead">Phone lead</p>
+<div class="step"><p class="pill sales">Straight to salesperson</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Follow up</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Follow up</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p></div>
+</div>
+<div class="col c-net">
+<p class="colhead">Internet lead</p>
+<div class="step"><div class="row"><p class="pill bdc">Call / text / email</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill both">Impersonation</p></div></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Video</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill both">Work alongside salesperson</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><div class="row"><p class="pill sales">Follow up</p><p class="pill sales">Video</p></div></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Follow up</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p></div>
+<div class="step"><p class="note notegap">No engagement → goes to BDC follow up</p></div>
+</div>
+</div>
+<div class="chain">
+<p class="colhead">Appointment to dead deal</p>
+<div class="step"><div class="row"><p class="pill sales">Appointments</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill sales">Showroom visits</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p><p class="pill bdc">Follow up</p></div></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><div class="row"><p class="pill mgr">Manager marks dead</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M28 4H11V0L0 7l11 7v-4h17z" fill="#8AA596"/></svg><p class="pill bdc">BDC reviews dead deals</p></div></div>
+</div>
+</div>
+<div class="right">
+<div class="box box-bdc">
+<p class="colhead">Other activities</p>
+<ul>
+<li>KBB</li>
+<li>Active chat</li>
+<li>Follow up</li>
+<li>Ongoing engaged follow up</li>
+<li>Appointment confirmations</li>
+<li>Appointment reschedules</li>
+<li>Unsold showroom visit</li>
+</ul>
+</div>
+<div class="box box-plain">
+<p class="colhead">Management responsibility</p>
+<ul>
+<li>Leads distributed</li>
+<li>Leads answered</li>
+<li>Training / development for BDC AND sales: meetings, 1-on-1s</li>
+<li>Numbers provided</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="key"><p class="pill bdc">BDC</p><p class="pill sales">Salesperson</p><p class="pill mgr">Manager</p></div>
+</section>
+<section id="optionc-done">
+<h2 class="title">Option C</h2>
+<div class="main">
+<div class="left">
+<div class="top">
+<div class="col c-phone">
+<p class="colhead">Phone lead</p>
+<div class="step"><p class="lead">Answer in 1 minute</p></div>
+<div class="step"><p class="hw">engagement</p><p class="pill bdc">Name, number, VOI</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Turn to salesperson</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><div class="row"><p class="pill sales">Follow up</p><p class="pill nope">Video</p></div></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p></div>
+<div class="step"><div class="engrow"><svg class="engarrow" width="18" height="40" viewBox="0 0 18 40" aria-hidden="true"><path d="M5 0h8v26h5L9 40 0 26h5z" fill="#8AA596"/></svg><p class="hw">after 8 days</p></div><p class="pill bdc">Follow up</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Follow up</p></div>
+</div>
+<div class="col c-net">
+<p class="colhead">Internet lead</p>
+<div class="step"><p class="pill bdc">Text / email / maybe call</p></div>
+<div class="step"><div class="engrow"><svg class="engarrow" width="18" height="40" viewBox="0 0 18 40" aria-hidden="true"><path d="M5 0h8v26h5L9 40 0 26h5z" fill="#8AA596"/></svg><p class="hw">engagement</p></div><p class="pill sales">Turn to salesperson</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><div class="row"><p class="pill sales">Follow up</p><p class="pill nope">Video</p></div></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p></div>
+<div class="step"><div class="engrow"><svg class="engarrow" width="18" height="40" viewBox="0 0 18 40" aria-hidden="true"><path d="M5 0h8v26h5L9 40 0 26h5z" fill="#8AA596"/></svg><p class="hw">after 8 days</p></div><p class="pill bdc">Follow up</p></div>
+<div class="step"><svg class="arrow" width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><path d="M4 0h6v11h4L7 20 0 11h4z" fill="#8AA596"/></svg><p class="pill bdc">Follow up</p></div>
+</div>
+</div>
+<div class="chain">
+<p class="colhead">Appointment to dead deal</p>
+<div class="step"><div class="row"><p class="pill sales">Appointments</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill sales">Showroom visits</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill sales">Follow up</p><svg class="ra" width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4h17V0l11 7-11 7v-4H0z" fill="#8AA596"/></svg><p class="pill sales">Mark dead</p></div></div>
+<div class="step"><p class="say">Salesperson follows up 8 days, then BDC takes over</p></div>
+</div>
+</div>
+<div class="right">
+<div class="box box-bdc">
+<p class="colhead">Other activities</p>
+<ul>
+<li>KBB</li>
+<li>Active chat</li>
+</ul>
+</div>
+<div class="box box-plain">
+<p class="colhead">Management responsibility</p>
+<ul>
+<li>Leads distributed</li>
+<li>Leads answered</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="key"><p class="pill bdc">BDC</p><p class="pill sales">Salesperson</p></div>
+</section>
+
+</div></div>
+<div id="ui"><span id="count"></span><button id="prev" aria-label="Previous slide">&#8592;</button><button id="next" aria-label="Next">&#8594;</button><button id="fs" aria-label="Full screen">Full screen</button></div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('#stage > section'));
+  var stage=document.getElementById('stage');
+  var state=slides.map(function(sl){
+    var frags=[].slice.call(sl.querySelectorAll('.fragment'));
+    var idx=[];var auto=0;
+    frags.forEach(function(f){var i=f.getAttribute('data-fragment-index');if(i===null){f.dataset.auto=++auto;}});
+    frags.forEach(function(f){var i=f.getAttribute('data-fragment-index');var n=i===null?1000+Number(f.dataset.auto):Number(i);f.dataset.step=n;if(idx.indexOf(n)<0)idx.push(n);});
+    idx.sort(function(a,b){return a-b});
+    return {frags:frags,steps:idx,shown:0};
+  });
+  var cur=0;
+  function render(){
+    slides.forEach(function(sl,i){sl.classList.toggle('active',i===cur)});
+    var st=state[cur];
+    var upto=st.shown>0?st.steps[st.shown-1]:-1;
+    st.frags.forEach(function(f){
+      var n=Number(f.dataset.step);
+      f.classList.toggle('visible',n<=upto);
+      f.classList.toggle('current-fragment',n===upto);
+    });
+    document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+  function next(){
+    var st=state[cur];
+    if(st.shown<st.steps.length){st.shown++;render();return}
+    if(cur<slides.length-1){cur++;render()}
+  }
+  function prev(){
+    // going back shows the previous slide fully built
+    if(cur>0){state[cur-1].shown=state[cur-1].steps.length;cur--;render()}
+  }
+  function fit(){
+    var s=Math.min(window.innerWidth/1920,window.innerHeight/1080);
+    stage.style.transform='scale('+s+')';
+  }
+  document.addEventListener('keydown',function(e){
+    if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].indexOf(e.key)>=0){e.preventDefault();next()}
+    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].indexOf(e.key)>=0){e.preventDefault();prev()}
+    else if(e.key==='f'||e.key==='F'){toggleFs()}
+    else if(e.key==='Home'){cur=0;render()}
+  });
+  document.getElementById('viewport').addEventListener('click',next);
+  document.getElementById('next').addEventListener('click',function(e){e.stopPropagation();next()});
+  document.getElementById('prev').addEventListener('click',function(e){e.stopPropagation();prev()});
+  function toggleFs(){
+    if(document.fullscreenElement){document.exitFullscreen()}else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen()}
+  }
+  document.getElementById('fs').addEventListener('click',function(e){e.stopPropagation();toggleFs()});
+  window.addEventListener('resize',fit);
+  var h=parseInt((location.hash||'').slice(1),10);
+  if(h>=1&&h<=slides.length){cur=h-1;for(var i=0;i<cur;i++)state[i].shown=state[i].steps.length}
+  fit();render();
+})();
+</script>
+</body>
+</html>
