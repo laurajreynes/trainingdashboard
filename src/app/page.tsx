@@ -23,6 +23,8 @@ import { CarWarsBanner } from "@/components/CarWars";
 import { byStore } from "@/lib/order";
 import { getPractice } from "@/lib/practice";
 import { PracticeStrip } from "@/components/PracticeStrip";
+import { StoreCards } from "@/components/StoreCards";
+import { cardsFrom } from "@/lib/storecards";
 
 export const dynamic = "force-dynamic";
 
@@ -143,6 +145,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
         <ReachBars compact rows={reachGroups.map((g) => ({ label: g.label, reached: g.people.filter((p) => p.on).length, total: g.people.length, color: g.color, href: g.href, missing: editor ? g.people.filter((p) => !p.on).map((p) => p.name) : undefined }))} />
         {editor && <Link href="/visit/new" className="btn gold">Log a visit</Link>}
       </div>
+
+      <StoreCards rows={cardsFrom(gnotes)} editor={editor} />
 
       <div data-keep><WeekCalendar visits={visitsAll} todos={todos} stores={stores} editor={editor} gmSkip={gmSkip} away={away} awayBody={awayBody} /></div>
 

@@ -824,3 +824,34 @@ export async function setInitiativeStage(fd: FormData) {
   ok(await db().from("group_notes").upsert({ key: `stage:${id}`, body: stage, updated_at: new Date().toISOString() }, { onConflict: "key" }));
   refresh();
 }
+
+/** Store cards on home: the five fixed parts, and the running list of findings. */
+async function readCard(key: string) {
+  const { parseCard, isCardKey } = await import("@/lib/storecards");
+  if (!isCardKey(key)) throw new Error("Unknown card");
+  const cur = await db().from("group_notes").select("body").eq("key", `card:${key}`).maybeSingle();
+  return parseCard((cur.data as { body: string } | null)?.body);
+}
+async function writeCard(key: string, card: unknown) {
+  ok(await db().from("group_notes").upsert({ key: `card:${key}`, body: JSON.stringify(card), updated_at: new Date().toISOString() }, { onConflict: "key" }));
+  refresh();
+}
+export async function saveStoreCard(fd: FormData) {
+  await requireEditor();
+  const key = must(fd, "card"); const c = await readCard(key);
+  for (const f of ["owner", "sentence", "number", "numberLabel", "numberSub", "next"] as const) c[f] = s(fd, f) || "";
+  await writeCard(key, c);
+}
+export async function addCardFinding(fd: FormData) {
+  await requireEditor();
+  const key = must(fd, "card"); const c = await readCard(key);
+  c.findings.unshift({ date: s(fd, "date") || new Date().toISOString().slice(0, 10), text: must(fd, "text") });
+  await writeCard(key, c);
+}
+export async function removeCardFinding(fd: FormData) {
+  await requireEditor();
+  const key = must(fd, "card"); const c = await readCard(key);
+  const i = Number(must(fd, "index"));
+  if (Number.isInteger(i) && i >= 0 && i < c.findings.length) c.findings.splice(i, 1);
+  await writeCard(key, c);
+}
