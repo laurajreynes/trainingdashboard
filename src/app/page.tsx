@@ -21,6 +21,8 @@ import { workedWith, inReach } from "@/lib/reach";
 import { Bulletin } from "@/components/Bulletin";
 import { CarWarsBanner } from "@/components/CarWars";
 import { byStore } from "@/lib/order";
+import { getPractice } from "@/lib/practice";
+import { PracticeStrip } from "@/components/PracticeStrip";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +32,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
     isEditor(), getHubSnapshot(), getStorePosts({ openOnly: true, limit: 40 }), getMetrics({ periods: monthsBack(9) }), getMeetings(3),
   ]);
   const bookmarksAll = await getBookmarks();
+  const practice = editor ? await getPractice() : [];
   const [stages, areas] = await Promise.all([getStages(), getAreas()]);
   const gnotes = await getGroupNotes();
   const gmSkip = gmSkips(gnotes);
@@ -143,6 +146,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
 
       <div data-keep><WeekCalendar visits={visitsAll} todos={todos} stores={stores} editor={editor} gmSkip={gmSkip} away={away} awayBody={awayBody} /></div>
 
+
+      {editor && <PracticeStrip teams={practice} />}
 
       <section style={{ marginBottom: 18 }} data-keep="root">
         <div className="cardhead"><h2>Initiatives</h2><Link className="more" href="/initiatives">All</Link></div>

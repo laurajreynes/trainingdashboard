@@ -32,6 +32,7 @@ export async function Shell({ children }: { children: React.ReactNode }) {
           <Link href="/people">People</Link>
           <Link href="/todos">To-dos</Link>
           <Link href="/examples">Examples</Link>
+          {editor && <Link href="/practice">Practice</Link>}
           {editor && <Link href="/usage">Usage</Link>}
           {editor ? (
             <form action={logout}><button type="submit" className="pill" title="You can edit. Click to sign out.">Editing</button></form>
