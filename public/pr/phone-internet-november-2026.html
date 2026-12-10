@@ -69,7 +69,10 @@ tr.goal td{border:0;color:var(--goal);font-size:.74em;font-weight:700;padding-to
 tr.goal td.name{background:transparent;text-align:left}
 .empty{padding:14px 12px;color:var(--muted)}
 footer{color:var(--muted);font-size:12px}
-@media print{ .bar{display:none} body{background:#fff} section.sec{break-inside:avoid} }
+.bartog{align-self:flex-end;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;color:var(--muted)}
+.bartog:hover{border-color:var(--navy);color:var(--fg)}
+.min .bar,.min .legend{display:none}
+@media print{ .bar,.bartog{display:none} body{background:#fff} section.sec{break-inside:avoid} }
 </style>
 </head>
 <body>
@@ -78,6 +81,7 @@ footer{color:var(--muted);font-size:12px}
     <h1>Group Phone and Internet Performance</h1>
     <p>Nov 1 to Nov 30, 2026 &nbsp;|&nbsp; 30 days</p>
   </header>
+  <button class="bartog" id="bartog" type="button" aria-expanded="true">Hide controls</button>
   <div class="legend">
     <span>Colors are percent of goal:</span>
     <span class="pill g">100%+</span><span class="pill y">75 to 99%</span><span class="pill r">under 75%</span><span class="pill n">not applicable</span>
@@ -266,11 +270,20 @@ document.addEventListener('click', e => {
   else if (b.id === 'allstores') STORES.forEach(s => state.stores[s] = true);
   else if (b.id === 'closeall') SECTIONS.forEach(s => state.closed.add(s.id));
   else if (b.id === 'openall') state.closed.clear();
+  else if (b.id === 'bartog') { setMin(!document.body.classList.contains('min')); return; }
   else if (b.id === 'bigger') state.fs = Math.min(24, state.fs + 2);
   else if (b.id === 'smaller') state.fs = Math.max(12, state.fs - 2);
   else return;
   render();
 });
+function setMin(on) {
+  document.body.classList.toggle('min', on);
+  const t = document.getElementById('bartog');
+  t.textContent = on ? 'Show controls' : 'Hide controls';
+  t.setAttribute('aria-expanded', String(!on));
+  try { localStorage.setItem('pr-min', on ? '1' : '0'); } catch (e) {}
+}
+try { if (localStorage.getItem('pr-min') === '1') setMin(true); } catch (e) {}
 render();
 </script>
 </body>
