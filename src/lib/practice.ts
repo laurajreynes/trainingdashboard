@@ -48,7 +48,7 @@ export async function getPractice(): Promise<PracticeTeam[]> {
       const seen = new Set(reps.map((x) => norm(x.rep)));
       return {
         ...base, ok: true, week: d.week || "", today: d.today || "", reps,
-        notYet: roster.filter((n) => !seen.has(norm(n))).map(first),
+        notYet: roster.filter((n) => !seen.has(norm(n))).map((n) => roster.filter((o) => first(o) === first(n)).length > 1 ? n : first(n)),
         played: d.team?.played || 0, rounds: d.team?.rounds || 0, roundsToday: d.team?.today || 0, playedToday: d.team?.playedToday || 0,
         threeDays: d.team?.threeDays || 0, score: d.team?.score || 0, losing: d.losing || [], working: d.working || [], trend: d.trend || [],
       };
