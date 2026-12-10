@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ressler Training Leaderboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7f2;--card:#fff;--fg:#17301f;--muted:#5f7566;--line:#dde7dc;--brand:#1f4d2e;--soft:#e4efe3;--gold:#c99a2e;--silver:#8e9a93;--bronze:#a8683d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Instrument Sans",system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 24px 40px}
+h1{margin:0;font-size:30px;color:var(--brand)}
+.sub{color:var(--muted);margin:4px 0 22px}
+.stores{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:22px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.st b{display:block;font-size:15px}
+.st .n{font-size:26px;font-weight:700;color:var(--brand);margin-top:4px}
+.st .m{font-size:13px;color:var(--muted)}
+.bar{height:7px;background:var(--soft);border-radius:9px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:9px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{background:var(--brand);color:#fff;text-align:left;font-weight:600;font-size:14px;padding:10px 14px}
+td{padding:10px 14px;border-top:1px solid var(--line);font-size:16px}
+td.rk{width:48px;font-weight:700;color:var(--muted)}
+tr.top td{background:#f7fbf6}
+.tag{font-size:13px;color:var(--muted)}
+.medal{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.gold{background:var(--gold)}.silver{background:var(--silver)}.bronze{background:var(--bronze)}
+.dots i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--soft);margin-right:3px}
+.dots i.on{background:var(--brand)}
+.num{font-variant-numeric:tabular-nums}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+@media(max-width:800px){.stores{grid-template-columns:repeat(2,1fr)}td,th{padding:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Ressler Training Leaderboard</h1>
+  <div class="sub" id="sub">Loading this week...</div>
+  <div class="stores" id="stores"></div>
+  <table>
+    <thead><tr><th>#</th><th>Name</th><th>Dealership</th><th>Days this week</th><th class="num">Rounds</th><th class="num">Avg score</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="6" class="empty">Loading...</td></tr></tbody>
+  </table>
+</div>
+<script>
+const STORES=[["subaru","Gallatin Subaru"],["chevy","Ressler Chevrolet"],["toyota","Toyota of Bozeman"],["belgrade","Belgrade"],["lmc","Livingston Motor Company"]];
+const API="https://play.resslertraining.com/api/scorebook?store=";
+function first(n){return String(n||"").trim().split(/\s+/)[0]}
+function fmt(d){if(!d)return"";const[y,m,dd]=d.split("-").map(Number);return new Date(Date.UTC(y,m-1,dd)).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"})}
+async function load(){
+  const res=await Promise.all(STORES.map(async([k,name])=>{try{const r=await fetch(API+k+"&v="+Date.now());return{k,name,d:await r.json()}}catch(e){return{k,name,d:null}}}));
+  let week="",all=[];const st=document.getElementById("stores");st.innerHTML="";
+  res.forEach(({k,name,d})=>{
+    const reps=(d&&d.reps)||[];if(d&&d.week)week=d.week;
+    const t=(d&&d.team)||{};const rounds=t.rounds??reps.reduce((n,r)=>n+(r.rounds||0),0);
+    const played=t.played??reps.length;
+    const el=document.createElement("div");el.className="st";
+    el.innerHTML=`<b>${name}</b><div class="n num">${rounds}</div><div class="m">rounds · ${played} played${t.score?` · avg ${t.score}`:""}</div>`;
+    st.appendChild(el);
+    reps.forEach(r=>all.push({...r,store:name}));
+  });
+  const days=[];if(week){const[y,m,d]=week.split("-").map(Number);for(let i=0;i<6;i++)days.push(new Date(Date.UTC(y,m-1,d+i)).toISOString().slice(0,10))}
+  all.sort((a,b)=>(b.rounds-a.rounds)||((b.days||[]).length-(a.days||[]).length)||(b.score-a.score));
+  document.getElementById("sub").textContent=week?`Week of ${fmt(week)} · all dealerships`:"This week · all dealerships";
+  const tb=document.getElementById("rows");
+  if(!all.length){tb.innerHTML='<tr><td colspan="6" class="empty">No rounds yet this week.</td></tr>';return}
+  tb.innerHTML=all.map((r,i)=>`<tr class="${i<3?"top":""}"><td class="rk">${i+1}</td><td><span class="medal ${r.tier||""}"></span><strong>${first(r.rep)}</strong></td><td class="tag">${r.store}</td><td class="dots">${days.map(d=>`<i class="${(r.days||[]).includes(d)?"on":""}"></i>`).join("")}</td><td class="num">${r.rounds}</td><td class="num">${r.score??""}</td></tr>`).join("");
+}
+load();setInterval(load,60000);
+</script>
+</body>
+</html>
