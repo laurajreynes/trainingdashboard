@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { isEditor } from "@/lib/auth";
 import { fmtDate } from "@/lib/fmt";
-import { getPractice, GAME_NAMES, HUB, repFirst } from "@/lib/practice";
+import { getPractice, playedToday, GAME_NAMES, HUB, repFirst } from "@/lib/practice";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +18,7 @@ export default async function Practice() {
   const week = teams.find((t) => t.week)?.week || "";
   const rounds = teams.reduce((n, t) => n + t.rounds, 0), today = teams.reduce((n, t) => n + t.roundsToday, 0), played = teams.reduce((n, t) => n + t.played, 0);
   const roster = teams.reduce((n, t) => n + Math.max(t.roster.length, t.played), 0);
+  const repsToday = teams.reduce((n, t) => n + playedToday(t).length, 0);
   const days = weekDays(week);
   return (
     <>
@@ -26,20 +27,27 @@ export default async function Practice() {
         <div className="sub small">resslertraining.com{week ? ` · week of ${fmtDate(week)}` : ""} · only you see this page</div>
       </div></div>
       <div className="practice-kpis">
+        <div className="card kpi"><div className="kpi-n">{repsToday}</div><div className="small muted">played today · {today} {today === 1 ? "round" : "rounds"}</div></div>
         <div className="card kpi"><div className="kpi-n">{played}<span className="faint">/{roster}</span></div><div className="small muted">played this week</div></div>
         <div className="card kpi"><div className="kpi-n">{rounds}</div><div className="small muted">rounds this week</div></div>
-        <div className="card kpi"><div className="kpi-n">{today}</div><div className="small muted">rounds today</div></div>
         <div className="card kpi"><div className="kpi-n">{teams.reduce((n, t) => n + t.threeDays, 0)}</div><div className="small muted">practiced 3 days</div></div>
       </div>
       <div className="grid cols-2" style={{ alignItems: "start" }}>
         {teams.map((t) => {
           const total = Math.max(t.roster.length, t.played), pct = total ? Math.round((t.played / total) * 100) : 0;
           const maxTrend = Math.max(1, ...t.trend.map((w) => w.rounds));
+          const now = playedToday(t);
           return (
             <section key={t.key} id={t.key} className="card">
               <div className="cardhead"><h2>{t.name}</h2><a className="more" href={`${HUB}/${t.key}/manager`} target="_blank" rel="noreferrer">Manager page</a></div>
               <div className="reach-head"><span>{t.played} of {total} played{t.rounds ? ` · ${t.rounds} rounds · avg ${t.score}` : ""}</span><span className="reach-n">{pct}%</span></div>
               <div className="reach-track"><div className="reach-fill" style={{ width: `${pct}%`, background: "var(--brand)" }} /></div>
+              <div className="ptoday lead">
+                <span className="ptoday-label">Today</span>
+                {now.length
+                  ? now.map((p) => <span key={p.rep} className="ptoday-chip">{p.name} <b>{p.rounds}</b></span>)
+                  : <span className="small faint">Nobody yet</span>}
+              </div>
               {t.reps.length > 0 && (
                 <table className="practice-table">
                   <thead><tr><th></th><th>Days</th><th>Rounds</th><th>Avg</th><th>Played</th></tr></thead>

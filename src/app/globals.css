@@ -1051,6 +1051,16 @@ button.chipr { font: inherit; cursor: pointer; text-align: left; }
 .ptrend i { width: 12px; border-radius: 3px 3px 0 0; background: var(--panel-2); display: inline-block; }
 .ptrend i.on { background: var(--brand); }
 .ptrend span { margin-left: 8px; align-self: center; }
+/* Home strip: each dealership is four rows (name, today's chips, this week's bar, caption). Subgrid keeps the bars level
+   across dealerships when one has more chips than its neighbors; without subgrid each column just stacks on its own. */
+.practice-strip .practice-bars > .reach-row { display: grid; grid-row: span 4; grid-template-rows: auto auto auto auto; grid-template-rows: subgrid; row-gap: 0; }
+.practice-strip .ptoday { align-self: start; }
+/* Who played today: one chip per rep, name then rounds */
+.ptoday { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 24px; margin: 3px 0 8px; }
+.ptoday.lead { margin: 12px 0 0; gap: 6px; }
+.ptoday-label { font-size: 12px; font-weight: 600; color: var(--ink-dim); margin-right: 2px; }
+.ptoday-chip { display: inline-flex; align-items: baseline; gap: 5px; padding: 2px 8px; border-radius: 999px; background: var(--brand-soft); color: var(--ink); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.ptoday-chip b { color: var(--brand); font-weight: 700; font-variant-numeric: tabular-nums; }
 @media (max-width: 700px) { .practice-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Store cards on home: same five parts as the Work brief's cards */

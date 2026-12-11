@@ -41,7 +41,8 @@ export async function getPractice(): Promise<PracticeTeam[]> {
     const roster = rs[t.key] || [];
     const base: PracticeTeam = { ...t, ok: false, week: "", today: "", roster, reps: [], notYet: roster.map(first), played: 0, rounds: 0, roundsToday: 0, playedToday: 0, threeDays: 0, score: 0, losing: [], working: [], trend: [] };
     try {
-      const r = await fetch(`${BOOK}?store=${t.key}${roster.length ? `&roster=${encodeURIComponent(roster.join(","))}` : ""}`, { next: { revalidate: 300 } });
+      // One minute, so "who played today" is close to live when Laura reloads the page.
+      const r = await fetch(`${BOOK}?store=${t.key}${roster.length ? `&roster=${encodeURIComponent(roster.join(","))}` : ""}`, { next: { revalidate: 60 } });
       if (!r.ok) return base;
       const d = await r.json();
       const reps: PracticeRep[] = d.reps || [];
@@ -58,3 +59,17 @@ export async function getPractice(): Promise<PracticeTeam[]> {
 
 export const GAME_NAMES: Record<string, string> = { phone: "Phone", text: "Text", email: "Email", voicemail: "Voicemail", inperson: "In Person", bestprice: "Best Price", lead: "Work a Lead" };
 export const repFirst = first;
+
+/** First name, keeping the last initial only when someone else at that dealership shares the first name (the hub's rule). */
+export function repShown(rep: string, t: Pick<PracticeTeam, "roster" | "reps">): string {
+  const me = norm(rep), f = first(me);
+  const others = [...t.roster, ...t.reps.map((r) => r.rep)].map(norm).filter((n) => n !== me);
+  return others.some((n) => first(n) === f) ? rep.trim() : first(rep);
+}
+
+/** Who has finished a round today at this dealership (Laura, Dec 11 2026: "who's done some today"), most rounds first. */
+export function playedToday(t: PracticeTeam): { rep: string; name: string; rounds: number }[] {
+  return t.reps.filter((r) => r.today > 0)
+    .sort((a, b) => b.today - a.today || a.rep.localeCompare(b.rep))
+    .map((r) => ({ rep: r.rep, name: repShown(r.rep, t), rounds: r.today }));
+}
