@@ -3,7 +3,6 @@ import Link from "next/link";
 import { configured } from "@/lib/supabase";
 import { isEditor } from "@/lib/auth";
 import { getStores } from "@/lib/data";
-import { logout } from "@/app/actions";
 import { navOrder } from "@/lib/fmt";
 import { StoreNav } from "./StoreNav";
 import { MobileNav } from "./MobileNav";
@@ -34,11 +33,7 @@ export async function Shell({ children }: { children: React.ReactNode }) {
           <Link href="/examples">Examples</Link>
           {editor && <Link href="/practice">Practice</Link>}
           {editor && <Link href="/usage">Usage</Link>}
-          {editor ? (
-            <form action={logout}><button type="submit" className="pill" title="You can edit. Click to sign out.">Editing</button></form>
-          ) : (
-            <Link href="/login" className="faint">Sign in</Link>
-          )}
+          {/* No sign in or sign out here any more: the passcode came off the dash on Dec 11 2026 (see lib/auth.ts). */}
         </nav>
       </header>
       <QuietToggle />

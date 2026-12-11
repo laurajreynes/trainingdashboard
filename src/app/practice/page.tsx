@@ -24,7 +24,7 @@ export default async function Practice() {
     <>
       <div className="pagehead"><div>
         <h1>Practice this week</h1>
-        <div className="sub small">resslertraining.com{week ? ` · week of ${fmtDate(week)}` : ""} · only you see this page</div>
+        <div className="sub small">resslertraining.com{week ? ` · week of ${fmtDate(week)}` : ""}</div>
       </div></div>
       <div className="practice-kpis">
         <div className="card kpi"><div className="kpi-n">{repsToday}</div><div className="small muted">played today · {today} {today === 1 ? "round" : "rounds"}</div></div>

@@ -1,5 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { isEditor } from "@/lib/auth";
+import { hasPasscode } from "@/lib/auth";
 import { buildHubContext } from "@/lib/context";
 import { getChat } from "@/lib/data";
 import { db } from "@/lib/supabase";
@@ -16,7 +16,8 @@ Voice: direct, practical, human. Lead with the answer. Short paragraphs, plain l
 
 export async function POST(req: Request) {
   const open = process.env.CHAT_PUBLIC === "true";
-  if (!open && !(await isEditor())) {
+  // Each question bills the Anthropic account, so this one page still wants the passcode (Dec 11 2026: the rest of the dash is open).
+  if (!open && !(await hasPasscode())) {
     return new Response("Sign in with the trainer passcode to use the assistant.", { status: 401 });
   }
   if (!process.env.ANTHROPIC_API_KEY) {

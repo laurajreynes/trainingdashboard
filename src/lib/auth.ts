@@ -12,19 +12,31 @@ export function tokenFor(passcode: string): string {
   return createHmac("sha256", "ressler-training-hub").update(passcode).digest("hex");
 }
 
-/** True when the current request carries a valid editor cookie. */
+/**
+ * Laura, Dec 11 2026: "drop passcode", and she picked the whole dash. Nobody signs in any more:
+ * every visitor sees the editor view and can add, change or delete. To put the passcode back,
+ * make isEditor() return hasPasscode() again and requireEditor() throw when it is false.
+ * The machine feeds (x-hub-key on /api/agent, /api/carwars, /api/phones, /api/bulletin, /api/activity)
+ * are untouched and still need HUB_PASSCODE, so leave that env var in place.
+ */
 export async function isEditor(): Promise<boolean> {
+  await cookies(); // every page that asks still renders per request, as it did when this read the sign-in cookie
+  return true;
+}
+
+export async function requireEditor(): Promise<void> {}
+
+/**
+ * True when this device signed in with the trainer passcode at some point (the cookie lasts 180 days).
+ * Only two things still look at it: the AI assistant, because each question bills the Anthropic account,
+ * and the Usage page, to tell Laura's own visits from the team's.
+ */
+export async function hasPasscode(): Promise<boolean> {
   const pass = secret();
   if (!pass) return false;
   const store = await cookies();
   const v = store.get(COOKIE)?.value;
   return Boolean(v && v === tokenFor(pass));
-}
-
-export async function requireEditor(): Promise<void> {
-  if (!(await isEditor())) {
-    throw new Error("Editing requires the trainer passcode.");
-  }
 }
 
 export async function setEditorCookie(passcode: string): Promise<boolean> {

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { isEditor } from "@/lib/auth";
+import { hasPasscode } from "@/lib/auth";
 import { today } from "@/lib/fmt";
 import { addHit } from "@/lib/hits";
 
@@ -22,7 +22,7 @@ export async function POST(req: Request) {
   const kind = b.kind === "click" ? "click" : "view";
   if (!site) return NextResponse.json({ ok: false }, { status: 400, headers: CORS });
   let me = b.me === true;
-  if (site === "hub") { try { me = await isEditor(); } catch { me = false; } }
+  if (site === "hub") { try { me = await hasPasscode(); } catch { me = false; } }
   try { await addHit(today(), { site, path, kind, label: clean(b.label, 40), vid: clean(b.vid, 16), me }); }
   catch { return NextResponse.json({ ok: false }, { status: 500, headers: CORS }); }
   return NextResponse.json({ ok: true }, { headers: CORS });

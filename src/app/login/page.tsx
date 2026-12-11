@@ -8,7 +8,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
     <div className="login card">
       <div className="eyebrow">Trainer sign in</div>
       <h1 style={{ marginBottom: 12 }}>Passcode</h1>
-      <p className="muted small">Anyone can read the hub. Editing needs the passcode.</p>
+      <p className="muted small">The hub is open to read and edit. Only the Ask the hub assistant needs the passcode.</p>
       {sp.bad && <div className="notice bad small" style={{ margin: "10px 0" }}>That passcode didn&apos;t match.</div>}
       <form action={login} style={{ marginTop: 12 }}>
         <input type="hidden" name="next" value={sp.next || "/"} />

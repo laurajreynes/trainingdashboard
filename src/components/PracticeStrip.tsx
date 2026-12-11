@@ -2,7 +2,7 @@ import Link from "next/link";
 import { playedToday, type PracticeTeam } from "@/lib/practice";
 
 /**
- * Home, signed in only: who has practiced on resslertraining.com today, by dealership.
+ * Home: who has practiced on resslertraining.com today, by dealership.
  * Today's players sit on top as name chips (Laura, Dec 11 2026: "who's done some today");
  * the bar under them is still this week's reach, one bar per dealership.
  */

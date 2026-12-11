@@ -36,7 +36,7 @@ export default async function Usage() {
   return (
     <>
       <div className="pagehead"><div><div className="eyebrow">Last 14 days</div><h1>Who opens what</h1>
-        <div className="sub small">Team is everyone who is not signed in as you. Counting started Nov 27, 2026.</div></div></div>
+        <div className="sub small">Team is every device that never signed in with the passcode. The passcode came off Dec 11, 2026, so your own visits on a new device count as team from then on. Counting started Nov 27, 2026.</div></div></div>
       <div className="stack">
         {!started && <div className="card">Nothing counted yet. Opens and taps show up here as they happen.</div>}
         {sites.map((s) => {
