@@ -21,7 +21,7 @@ KEY = os.environ.get("HUB_KEY") or os.environ.get("HUB_PASSCODE")
 if not KEY:
     sys.exit("HUB_KEY not set")
 
-ROW = re.compile(r"^(?P<name>[A-Za-z][A-Za-z .'\-]+?)\s+(?P<nums>(?:[\d,]+\s+){14}[\d,]+%\s+(?:[\d,]+\s+){3}[\d,]+)\s*0?\s*$")
+ROW = re.compile(r"^(?P<name>[^\W\d_][^\d_]+?)\s+(?P<nums>(?:[\d,]+\s+){14}[\d,]+%\s+(?:[\d,]+\s+){3}[\d,]+)\s*0?\s*$")
 STAFF_ONLY = {"subaru": {"Chris Froelich", "Halie Monroe"}}  # BDC people excluded from the per-salesperson goal
 
 def parse(text):
