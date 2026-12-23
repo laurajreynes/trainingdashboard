@@ -57,7 +57,7 @@ export async function getPractice(): Promise<PracticeTeam[]> {
   }));
 }
 
-export const GAME_NAMES: Record<string, string> = { phone: "Phone", text: "Text", email: "Email", voicemail: "Voicemail", inperson: "In Person", bestprice: "Best Price", lead: "Work a Lead" };
+export const GAME_NAMES: Record<string, string> = { phone: "Phone", text: "Text", email: "Email", voicemail: "Voicemail", inperson: "In Person", bestprice: "Best Price", lead: "Work a Lead", tradehook: "Trade Hook" };
 export const repFirst = first;
 
 /** First name, keeping the last initial only when someone else at that dealership shares the first name (the hub's rule). */
